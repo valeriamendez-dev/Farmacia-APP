@@ -5,9 +5,10 @@ interface Props {
   insertar: (data: Medicamento) => void
   actualizar: (id: number, data: Medicamento) => void
   datoEditar: Medicamento | null
+  onCancelar : ()=> void
 }
 
-function Formulario({ insertar, actualizar, datoEditar }: Props) {
+function Formulario({ insertar, actualizar, datoEditar, onCancelar }: Props) {
 
   const [form, setForm] = useState({
     nombre: "",
@@ -185,8 +186,12 @@ function Formulario({ insertar, actualizar, datoEditar }: Props) {
 
         </div>
 
-        <button className="btn btn-primary">
-          {datoEditar ? "Actualizar" : "Guardar"}
+        <button type = "submit"className="btn btn-primary">
+          {datoEditar ? "Actualizar" : "Guardar"} 
+        </button>
+
+        <button type = "button" onClick={onCancelar} className="btn btn-secondary">
+          Cancelar
         </button>
 
       </form>
